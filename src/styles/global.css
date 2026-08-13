@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   ORDER POS — tasarım token'ları
+   Palet: beyaz zemin · kırmızı başlık · near-black gövde.
+   Kırmızı = Türkiye Cumhuriyeti bayrağı kırmızısı (#E30A17), kullanıcı onaylı.
+   Marka kırmızısı değişirse SADECE --color-brand-red güncellenir.
+   ========================================================================== */
+@theme {
+  --color-brand-red: #e30a17;
+  --color-brand-red-deep: #a80812;
+  --color-brand-red-tint: #fff2f2;
+
+  --color-ink: #141414;
+  --color-ink-soft: #5f5c58;
+  --color-paper: #faf9f7;
+  --color-rule: #e7e4df;
+
+  --font-display: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+}
+
+/* Özel sınıflar Tailwind katmanlarının İÇİNDE tanımlanır; aksi halde katmansız
+   CSS her utility'yi ezer (ör. .shell'in max-width'i max-w-3xl'i geçersiz kılardı). */
+
+/* ------------------------------------------------------------------ temel */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Sticky header'ın altında kalmasın */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Sayfanın üstünde ince marka şeridi — bayrak kırmızısı, tek jest */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background-color: var(--color-brand-red);
+    z-index: 60;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-red);
+    color: #ffffff;
+  }
+
+  /* Erişilebilir odak halkası — her yerde aynı */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-red);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Kırmızı zeminde odak halkası beyaz olmalı (kontrast) */
+  .on-red :where(a, button):focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Klavye kullanıcısı için içeriğe atla */
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 80;
+    background-color: var(--color-brand-red);
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
+  /* ------------------------------------------------------------- tipografi */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.032em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand-red);
+  }
+
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-ink-soft);
+    text-wrap: pretty;
+  }
+
+  /* ----------------------------------------------------------------- düzen */
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .band {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .band {
+      padding-block: 7rem;
+    }
+  }
+
+  /* -------------------------------------------------------------- butonlar */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    border: 1.5px solid transparent;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.18s ease;
+  }
+
+  .btn-solid {
+    background-color: var(--color-brand-red);
+    color: #ffffff;
+  }
+  .btn-solid:hover {
+    background-color: var(--color-brand-red-deep);
+  }
+
+  .btn-outline {
+    border-color: var(--color-rule);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-brand-red);
+    color: var(--color-brand-red);
+  }
+
+  /* Kırmızı bandın üstündeki buton: beyaz zemin, kırmızı yazı */
+  .btn-invert {
+    background-color: #ffffff;
+    color: var(--color-brand-red);
+  }
+  .btn-invert:hover {
+    background-color: var(--color-brand-red-tint);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  /* ========================================================================
+     İMZA ÖĞE — ADİSYON (fiş) kağıdı
+     Restoranın en karakteristik nesnesi. Üst/alt kenar testere dişi, gövde mono.
+     ======================================================================== */
+  .ticket-shadow {
+    filter: drop-shadow(0 22px 45px rgb(20 20 20 / 0.13)) drop-shadow(0 2px 6px rgb(20 20 20 / 0.06));
+  }
+
+  .ticket-paper {
+    --tooth: 13px;
+    background-color: #ffffff;
+    /* Üst ve alt kenarda yırtık kağıt dişleri */
+    -webkit-mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51%
+        repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+        var(--tooth) 51% repeat-x;
+    mask:
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51%
+        repeat-x,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+        var(--tooth) 51% repeat-x;
+  }
+
+  /* Fiş üzerindeki kesik ayraç çizgisi */
+  .ticket-rule {
+    height: 1px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--color-rule) 0 6px,
+      transparent 6px 11px
+    );
+  }
+
+  /* ========================================================================
+     HAREKET
+     Kural: animasyon YALNIZCA `prefers-reduced-motion: no-preference` içinde
+     tanımlanır. Hareket kapalıyken hiçbir kural uygulanmaz; sayfa doğrudan
+     bitmiş (nihai) haliyle çizilir — sonradan yama değil, baştan böyle kurgulandı.
+     ======================================================================== */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 0.7, 0.25, 1),
+        transform 0.65s cubic-bezier(0.22, 0.7, 0.25, 1);
+    }
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+    /* Grid içindeki kartlar sırayla belirir */
+    .stagger > *:nth-child(2) {
+      transition-delay: 70ms;
+    }
+    .stagger > *:nth-child(3) {
+      transition-delay: 140ms;
+    }
+    .stagger > *:nth-child(4) {
+      transition-delay: 210ms;
+    }
+    .stagger > *:nth-child(5) {
+      transition-delay: 280ms;
+    }
+    .stagger > *:nth-child(6) {
+      transition-delay: 350ms;
+    }
+
+    /* Açılışta fişin yazıcıdan çıkışı: tek orkestre edilmiş an */
+    .ticket-print {
+      animation: ticket-print 0.9s cubic-bezier(0.2, 0.75, 0.25, 1) 0.15s both;
+    }
+    .ticket-line {
+      animation: ticket-line 0.4s ease-out both;
+    }
+    .ticket-line:nth-child(1) {
+      animation-delay: 0.55s;
+    }
+    .ticket-line:nth-child(2) {
+      animation-delay: 0.65s;
+    }
+    .ticket-line:nth-child(3) {
+      animation-delay: 0.75s;
+    }
+    .ticket-line:nth-child(4) {
+      animation-delay: 0.85s;
+    }
+  }
+}
+
+@keyframes ticket-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes ticket-line {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

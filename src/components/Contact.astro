@@ -1,0 +1,43 @@
+---
+import { site } from '../site';
+
+const c = site.contact;
+// Statik site: form yok, doğrudan mailto/tel bağlantıları.
+const channels = [c.email, c.phone];
+---
+
+<section id={c.id} class="band">
+  <div class="shell grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="eyebrow reveal">{c.eyebrow}</p>
+      <!-- balance yerine pretty: cümle soru işaretinden sonra doğal yerden bölünsün -->
+      <h2 class="display reveal mt-4 text-[2rem] text-brand-red [text-wrap:pretty] sm:text-[2.4rem]">
+        {c.title}
+      </h2>
+      <p class="lead reveal mt-5 max-w-md">{c.lead}</p>
+    </div>
+
+    <div class="stagger lg:col-span-7">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          channels.map((ch) => (
+            <li class="reveal">
+              <a
+                href={ch.href}
+                class="group block h-full rounded-2xl border border-rule bg-white p-7 transition-colors hover:border-brand-red"
+              >
+                <span class="font-mono text-[0.7rem] tracking-[0.16em] uppercase text-ink-soft">
+                  {ch.label}
+                </span>
+                <span class="display mt-4 block break-words text-[1.15rem] text-ink transition-colors group-hover:text-brand-red">
+                  {ch.value}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="reveal mt-6 text-sm text-ink-soft">{c.responseNote}</p>
+    </div>
+  </div>
+</section>

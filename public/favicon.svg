@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ORDER POS">
+  <!-- Bayrak kırmızısı zemin + adisyon (fiş) silueti -->
+  <rect width="64" height="64" rx="14" fill="#E30A17"/>
+  <path fill="#FFFFFF" d="M17 14h30v33.5l-5-3.2-5 3.2-5-3.2-5 3.2-5-3.2-5 3.2z"/>
+  <g stroke="#E30A17" stroke-width="3.4" stroke-linecap="round">
+    <path d="M24 24h16"/>
+    <path d="M24 32h16"/>
+    <path d="M24 40h9"/>
+  </g>
+</svg>

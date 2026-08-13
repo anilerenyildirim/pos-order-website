@@ -1,0 +1,57 @@
+---
+/**
+ * İMZA ÖĞE — adisyon (fiş).
+ * Bu bir ÜRÜN EKRAN GÖRÜNTÜSÜ DEĞİLDİR; restoranın kendi nesnesinden çizilmiş
+ * temsilî bir görseldir ve altyazısında böyle belirtilir.
+ * TEYİT: Gerçek arayüz ekran görselleri geldiğinde bu alana eklenecek.
+ */
+import { site } from '../site';
+
+const t = site.hero.ticket;
+---
+
+<figure class="w-full max-w-[22rem]">
+  <div class="ticket-shadow ticket-print">
+    <div class="ticket-paper px-6 py-8 font-mono text-[0.8rem] text-ink">
+      <div class="flex items-baseline justify-between">
+        <span class="font-semibold tracking-[0.14em] text-brand-red">{t.header}</span>
+        <span class="tracking-[0.1em]">{t.table}</span>
+      </div>
+      <p class="mt-1 text-[0.68rem] tracking-[0.1em] text-ink-soft">{t.meta}</p>
+
+      <div class="ticket-rule my-4"></div>
+
+      <ul class="space-y-2 tabular-nums">
+        {
+          t.lines.map((line) => (
+            <li class="ticket-line flex items-baseline gap-3">
+              <span class="w-4 shrink-0 text-brand-red">{line.qty}</span>
+              <span class="grow truncate">{line.name}</span>
+              <span class="shrink-0">{line.total}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="ticket-rule my-4"></div>
+
+      <div class="flex items-baseline justify-between text-[0.9rem] font-semibold tabular-nums">
+        <span class="tracking-[0.08em]">{t.totalLabel}</span>
+        <span>{t.totalValue}</span>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between border-t border-dashed border-rule pt-4">
+        <span class="text-[0.68rem] tracking-[0.14em] text-ink-soft">{t.stateLabel}</span>
+        <span
+          class="rounded-full bg-brand-red-tint px-3 py-1 text-[0.68rem] font-semibold tracking-[0.12em] text-brand-red-deep"
+          >{t.stateValue}</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="mt-5 text-center text-[0.72rem] leading-relaxed text-ink-soft">
+    <span class="font-mono tracking-[0.1em] uppercase">{t.caption}</span><br />
+    {t.note}
+  </figcaption>
+</figure>

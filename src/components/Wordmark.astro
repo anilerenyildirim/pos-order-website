@@ -1,0 +1,23 @@
+---
+import { site } from '../site';
+
+interface Props {
+  /** Kırmızı bant üzerinde kullanıldığında tüm kelime-markası beyaz olur. */
+  invert?: boolean;
+  class?: string;
+}
+
+const { invert = false, class: className = '' } = Astro.props;
+---
+
+<span
+  class:list={[
+    'display text-[1.35rem] leading-none tracking-tight',
+    invert ? 'text-white' : 'text-ink',
+    className,
+  ]}
+>
+  {site.brand.wordmarkLead}<span class={invert ? 'text-white/80' : 'text-brand-red'}
+    >{site.brand.wordmarkTail}</span
+  >
+</span>

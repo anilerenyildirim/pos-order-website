@@ -1,0 +1,45 @@
+---
+import { site } from '../site';
+import Wordmark from './Wordmark.astro';
+
+const f = site.footer;
+---
+
+<footer class="border-t border-rule bg-paper">
+  <div class="shell flex flex-col gap-10 py-14 lg:flex-row lg:items-start lg:justify-between">
+    <div class="max-w-md">
+      <Wordmark />
+      <p class="mt-5 text-sm leading-relaxed text-ink-soft">
+        {f.familyNote}
+      </p>
+      <a
+        href={f.siblingLink.href}
+        class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:underline"
+        rel="noopener"
+      >
+        {f.siblingLink.label}
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17L17 7M9 7h8v8"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-3 text-sm lg:items-end">
+      <a href={f.legalLink.href} class="text-ink-soft hover:text-brand-red">{f.legalLink.label}</a>
+      <p class="text-ink-soft">{f.copyright}</p>
+    </div>
+  </div>
+
+  <!-- Kırmızı kapanış şeridi: sayfanın üstündeki şeridin karşılığı -->
+  <div class="h-1.5 bg-brand-red" aria-hidden="true"></div>
+</footer>

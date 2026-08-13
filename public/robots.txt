@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# /gizlilik `noindex` meta etiketi taşır. Bilerek Disallow YAZILMADI:
+# taranması engellenirse robot noindex etiketini göremez ve URL yine indekslenebilir.
+
+Sitemap: https://pos.cabukrandevu.com/sitemap-index.xml

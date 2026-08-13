@@ -1,0 +1,45 @@
+---
+/**
+ * Özellik ikonları. İkon çizimi sunum katmanıdır; metin site.ts'ten gelir.
+ * Hepsi 24x24 grid, 1.6px stroke, currentColor.
+ */
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+const paths: Record<string, string> = {
+  // Adisyon: fişin dişli alt kenarı + satırlar
+  ticket: 'M5 3h14v18l-2.3-1.6L14.4 21 12 19.4 9.6 21 7.3 19.4 5 21zM8.5 8h7M8.5 12h4',
+  // Mutfak ekranı: ekran + tik
+  kitchen: 'M3 5h18v11H3zM9 20h6M12 16v4M8 10.5l2.4 2.4L16 7.5',
+  // Kasa: para/çekmece
+  cash: 'M3 7h18v10H3zM12 12h.01M7 12h.01M17 12h.01M6 20h12',
+  // ÖKC / mali fiş: yazarkasa
+  receipt: 'M6 3h12v18H6zM9 7h6M9 11h6M9 15h3M14.5 15H15',
+  // QR kod
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z',
+  // Rapor: çubuklar
+  chart: 'M4 20V9M10 20V4M16 20v-7M22 20H2',
+};
+
+const d = paths[name] ?? paths.ticket;
+---
+
+<svg
+  class={className}
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {d.split('M').filter(Boolean).map((seg) => <path d={`M${seg}`} />)}
+</svg>

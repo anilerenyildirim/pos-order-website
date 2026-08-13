@@ -1,0 +1,24 @@
+---
+import { site } from '../site';
+
+const ind = site.industries;
+---
+
+<section class="border-y border-rule bg-paper py-16">
+  <div class="shell flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
+    <div class="lg:w-72 lg:shrink-0">
+      <p class="eyebrow reveal">{ind.eyebrow}</p>
+      <h2 class="display reveal mt-3 text-[1.5rem] text-ink">{ind.title}</h2>
+    </div>
+
+    <ul class="reveal flex flex-wrap gap-2.5">
+      {
+        ind.items.map((item) => (
+          <li class="rounded-full border border-rule bg-white px-4 py-2 text-sm font-medium text-ink">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
